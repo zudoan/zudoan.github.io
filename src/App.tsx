@@ -8,7 +8,7 @@ import { ContactFooter } from './components/ContactFooter';
 import type { Lang } from './data/portfolioData';
 
 export function App() {
-  const [lang, setLang] = useState<Lang>('vi');
+  const [lang, setLang] = useState<Lang>('en');
   const [activeProjectId, setActiveProjectId] = useState<string>('vietirr-rag');
 
   return (
