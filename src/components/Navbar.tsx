@@ -36,9 +36,6 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           <a href="#credentials" className="hover:text-[#2563EB] transition-colors">
             {t.credentials}
           </a>
-          <a href="#process" className="hover:text-[#2563EB] transition-colors">
-            {t.process}
-          </a>
           <a href="#contact" className="hover:text-[#2563EB] transition-colors">
             {t.contact}
           </a>
