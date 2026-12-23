@@ -263,8 +263,62 @@ export const CONTENT: Record<
     },
     projects: [
       {
-        id: 'vietirr-rag',
+        id: 'st-topokan',
         index: '01',
+        shortName: 'ST-TopoKAN',
+        title: 'Spatiotemporal Load Forecasting for Power Transformers',
+        category: 'TIME SERIES & GRAPH DEEP LEARNING',
+        year: '2025 – 2026',
+        role: 'Primary Research Member • ICT 2026 Presenter',
+        tagline: 'Hybrid 4-branch Kolmogorov–Arnold Network trained on 6 years of real SCADA substation logs.',
+        summary:
+          'Analyzed 103,344 real operational records from the 224 Tan Hung Substation cluster (Tay Ninh). Built a 3-stage preprocessing pipeline to handle physical sensor failures and distribution shift, then co-designed ST-TopoKAN to capture both temporal dynamics and sparse grid topology.',
+        metrics: [
+          { label: 'Mean WAPE Error', value: '10.10%', delta: 'Real-time SCADA ready', positive: true },
+          { label: 'Error Reduction', value: '-24.6%', delta: 'vs. Baseline KAN', positive: true },
+          { label: 'Real SCADA Dataset', value: '103,344', delta: '~6 years operational logs', positive: true },
+          { label: 'Publication Status', value: 'ICT 2026', delta: 'Accepted & Presented', positive: true },
+        ],
+        chartTitle: 'Forecasting Error Comparison (WAPE %, lower is better)',
+        chartSubtitle: 'Evaluated on 224 Tan Hung Public Substation Transformer cluster (Tay Ninh)',
+        chartBars: [
+          { label: 'Baseline KAN Model', value: 100, displayValue: '13.40%', note: 'Standard Kolmogorov–Arnold baseline' },
+          { label: 'ST-TopoKAN (4-Branch Hybrid)', value: 75.4, displayValue: '10.10%', highlight: true, note: '24.6% relative error reduction' },
+        ],
+        pipelineTitle: '3-Stage Data Cleansing + 4-Branch Hybrid Model',
+        pipeline: [
+          {
+            step: '01',
+            title: '3-Stage Industrial Preprocessing',
+            detail: 'Deep cleansing of 103,344 SCADA records, physical sensor anomaly removal, and distribution shift mitigation across ~6 years.',
+          },
+          {
+            step: '02',
+            title: 'Temporal + Sparse Graph Branches',
+            detail: 'Parallel GRU branch captures sequential load dynamics while a Learnable Sparse Graph Encoder models inter-transformer topology.',
+          },
+          {
+            step: '03',
+            title: 'Multi-Scale KAN + Auto-Regressive',
+            detail: 'Multi-Scale Kolmogorov–Arnold Network learns complex nonlinear load patterns alongside a stable Auto-Regressive linear backbone.',
+          },
+          {
+            step: '04',
+            title: 'Real-Time SCADA Validation',
+            detail: 'Achieved 10.10% mean WAPE with low inference overhead suitable for operational smart-grid monitoring.',
+          },
+        ],
+        insight:
+          'Industrial time-series models fail more from dirty sensor regimes than lack of parameters—combining physical anomaly cleansing with a 4-branch spatiotemporal KAN cut WAPE by 24.6%.',
+        stack: ['Python', 'PyTorch', 'KAN', 'GRU', 'Sparse Graph Encoder', 'Pandas', 'NumPy', 'SciPy', 'Scikit-Learn'],
+        links: {
+          paper: 'https://drive.google.com/file/d/1lro1nAFsGgg4q27OhF8m7SblfQ4mwW3b/view?usp=sharing',
+          conference: 'https://ict2026.tgu.edu.vn/',
+        },
+      },
+      {
+        id: 'vietirr-rag',
+        index: '02',
         shortName: 'VietIrr-RAG',
         title: 'Evidence-Grounded Vietnamese Irrigation RAG System',
         category: 'LLM & DOCUMENT INTELLIGENCE',
@@ -315,60 +369,6 @@ export const CONTENT: Record<
         links: {
           github: 'https://github.com/zudoan/VietIrr-RAG',
           demo: 'https://desktop-j839hmi.tailbe0b4e.ts.net',
-        },
-      },
-      {
-        id: 'st-topokan',
-        index: '02',
-        shortName: 'ST-TopoKAN',
-        title: 'Spatiotemporal Load Forecasting for Power Transformers',
-        category: 'TIME SERIES & GRAPH DEEP LEARNING',
-        year: '2025 – 2026',
-        role: 'Primary Research Member • ICT 2026 Presenter',
-        tagline: 'Hybrid 4-branch Kolmogorov–Arnold Network trained on 6 years of real SCADA substation logs.',
-        summary:
-          'Analyzed 103,344 real operational records from the 224 Tan Hung Substation cluster (Tay Ninh). Built a 3-stage preprocessing pipeline to handle physical sensor failures and distribution shift, then co-designed ST-TopoKAN to capture both temporal dynamics and sparse grid topology.',
-        metrics: [
-          { label: 'Mean WAPE Error', value: '10.10%', delta: 'Real-time SCADA ready', positive: true },
-          { label: 'Error Reduction', value: '-24.6%', delta: 'vs. Baseline KAN', positive: true },
-          { label: 'Real SCADA Dataset', value: '103,344', delta: '~6 years operational logs', positive: true },
-          { label: 'Publication Status', value: 'ICT 2026', delta: 'Accepted & Presented', positive: true },
-        ],
-        chartTitle: 'Forecasting Error Comparison (WAPE %, lower is better)',
-        chartSubtitle: 'Evaluated on 224 Tan Hung Public Substation Transformer cluster (Tay Ninh)',
-        chartBars: [
-          { label: 'Baseline KAN Model', value: 100, displayValue: '13.40%', note: 'Standard Kolmogorov–Arnold baseline' },
-          { label: 'ST-TopoKAN (4-Branch Hybrid)', value: 75.4, displayValue: '10.10%', highlight: true, note: '24.6% relative error reduction' },
-        ],
-        pipelineTitle: '3-Stage Data Cleansing + 4-Branch Hybrid Model',
-        pipeline: [
-          {
-            step: '01',
-            title: '3-Stage Industrial Preprocessing',
-            detail: 'Deep cleansing of 103,344 SCADA records, physical sensor anomaly removal, and distribution shift mitigation across ~6 years.',
-          },
-          {
-            step: '02',
-            title: 'Temporal + Sparse Graph Branches',
-            detail: 'Parallel GRU branch captures sequential load dynamics while a Learnable Sparse Graph Encoder models inter-transformer topology.',
-          },
-          {
-            step: '03',
-            title: 'Multi-Scale KAN + Auto-Regressive',
-            detail: 'Multi-Scale Kolmogorov–Arnold Network learns complex nonlinear load patterns alongside a stable Auto-Regressive linear backbone.',
-          },
-          {
-            step: '04',
-            title: 'Real-Time SCADA Validation',
-            detail: 'Achieved 10.10% mean WAPE with low inference overhead suitable for operational smart-grid monitoring.',
-          },
-        ],
-        insight:
-          'Industrial time-series models fail more from dirty sensor regimes than lack of parameters—combining physical anomaly cleansing with a 4-branch spatiotemporal KAN cut WAPE by 24.6%.',
-        stack: ['Python', 'PyTorch', 'KAN', 'GRU', 'Sparse Graph Encoder', 'Pandas', 'NumPy', 'SciPy', 'Scikit-Learn'],
-        links: {
-          paper: 'https://drive.google.com/file/d/1lro1nAFsGgg4q27OhF8m7SblfQ4mwW3b/view?usp=sharing',
-          conference: 'https://ict2026.tgu.edu.vn/',
         },
       },
       {
@@ -559,8 +559,62 @@ export const CONTENT: Record<
     },
     projects: [
       {
-        id: 'vietirr-rag',
+        id: 'st-topokan',
         index: '01',
+        shortName: 'ST-TopoKAN',
+        title: 'Dự báo Phụ tải Điện nhận thức Không gian – Thời gian',
+        category: 'CHUỖI THỜI GIAN & HỌC SÂU ĐỒ THỊ',
+        year: '2025 – 2026',
+        role: 'Thành viên nghiên cứu chính • Báo cáo ICT 2026',
+        tagline: 'Mạng lai ST-TopoKAN 4 nhánh song song huấn luyện trên gần 6 năm dữ liệu vận hành SCADA thực tế.',
+        summary:
+          'Nghiên cứu trên 103.344 bản ghi vận hành thực tế của cụm trạm biến áp 224 Tân Hưng (Tây Ninh). Xây dựng pipeline tiền xử lý 3 giai đoạn khắc phục lỗi cảm biến vật lý và dịch chuyển phân phối, đồng thiết kế kiến trúc ST-TopoKAN đáp ứng vận hành thời gian thực.',
+        metrics: [
+          { label: 'Sai số WAPE TB', value: '10.10%', delta: 'Đáp ứng SCADA thực tế', positive: true },
+          { label: 'Giảm sai số', value: '-24.6%', delta: 'So với KAN cơ sở', positive: true },
+          { label: 'Dữ liệu SCADA thật', value: '103.344', delta: 'Gần 6 năm vận hành', positive: true },
+          { label: 'Công bố khoa học', value: 'ICT 2026', delta: 'Chấp nhận & Báo cáo', positive: true },
+        ],
+        chartTitle: 'So sánh sai số dự báo (WAPE % — càng thấp càng tốt)',
+        chartSubtitle: 'Đánh giá trên cụm trạm biến áp công cộng 224 Tân Hưng (Tây Ninh)',
+        chartBars: [
+          { label: 'Mô hình KAN cơ sở', value: 100, displayValue: '13.40%', note: 'Baseline Kolmogorov–Arnold' },
+          { label: 'ST-TopoKAN (4 nhánh song song)', value: 75.4, displayValue: '10.10%', highlight: true, note: 'Giảm 24,6% sai số tương đối' },
+        ],
+        pipelineTitle: 'Tiền xử lý 3 giai đoạn + Kiến trúc 4 nhánh song song',
+        pipeline: [
+          {
+            step: '01',
+            title: 'Pipeline Tiền xử lý 3 giai đoạn',
+            detail: 'Làm sạch sâu 103.344 bản ghi SCADA, loại bỏ lỗi cảm biến vật lý hệ thống và xử lý dịch chuyển phân phối.',
+          },
+          {
+            step: '02',
+            title: 'Nhánh Thời gian (GRU) & Đồ thị thưa',
+            detail: 'GRU nắm bắt biến thiên phụ tải theo thời gian; bộ mã hóa đồ thị thưa học được mô hình hóa liên kết không gian giữa các trạm.',
+          },
+          {
+            step: '03',
+            title: 'KAN đa thang & Tự hồi quy',
+            detail: 'KAN đa thang học quan hệ phi tuyến phức tạp kết hợp nhánh tự hồi quy tuyến tính giữ độ ổn định dự báo.',
+          },
+          {
+            step: '04',
+            title: 'Kiểm định vận hành SCADA',
+            detail: 'Đạt WAPE trung bình 10,10%, đảm bảo tốc độ suy luận thời gian thực cho lưới điện thông minh.',
+          },
+        ],
+        insight:
+          'Bài toán chuỗi thời gian công nghiệp thường thất bại do nhiễu cảm biến hơn là thiếu tham số—kết hợp tiền xử lý 3 giai đoạn và mạng lai không gian–thời gian KAN giúp giảm 24,6% sai số WAPE.',
+        stack: ['Python', 'PyTorch', 'KAN', 'GRU', 'Sparse Graph Encoder', 'Pandas', 'NumPy', 'SciPy', 'Scikit-Learn'],
+        links: {
+          paper: 'https://drive.google.com/file/d/1lro1nAFsGgg4q27OhF8m7SblfQ4mwW3b/view?usp=sharing',
+          conference: 'https://ict2026.tgu.edu.vn/',
+        },
+      },
+      {
+        id: 'vietirr-rag',
+        index: '02',
         shortName: 'VietIrr-RAG',
         title: 'Hệ thống Hỏi đáp Tri thức Thủy lợi dựa trên Bằng chứng PDF',
         category: 'LLM & DOCUMENT INTELLIGENCE',
@@ -611,60 +665,6 @@ export const CONTENT: Record<
         links: {
           github: 'https://github.com/zudoan/VietIrr-RAG',
           demo: 'https://desktop-j839hmi.tailbe0b4e.ts.net',
-        },
-      },
-      {
-        id: 'st-topokan',
-        index: '02',
-        shortName: 'ST-TopoKAN',
-        title: 'Dự báo Phụ tải Điện nhận thức Không gian – Thời gian',
-        category: 'CHUỖI THỜI GIAN & HỌC SÂU ĐỒ THỊ',
-        year: '2025 – 2026',
-        role: 'Thành viên nghiên cứu chính • Báo cáo ICT 2026',
-        tagline: 'Mạng lai ST-TopoKAN 4 nhánh song song huấn luyện trên gần 6 năm dữ liệu vận hành SCADA thực tế.',
-        summary:
-          'Nghiên cứu trên 103.344 bản ghi vận hành thực tế của cụm trạm biến áp 224 Tân Hưng (Tây Ninh). Xây dựng pipeline tiền xử lý 3 giai đoạn khắc phục lỗi cảm biến vật lý và dịch chuyển phân phối, đồng thiết kế kiến trúc ST-TopoKAN đáp ứng vận hành thời gian thực.',
-        metrics: [
-          { label: 'Sai số WAPE TB', value: '10.10%', delta: 'Đáp ứng SCADA thực tế', positive: true },
-          { label: 'Giảm sai số', value: '-24.6%', delta: 'So với KAN cơ sở', positive: true },
-          { label: 'Dữ liệu SCADA thật', value: '103.344', delta: 'Gần 6 năm vận hành', positive: true },
-          { label: 'Công bố khoa học', value: 'ICT 2026', delta: 'Chấp nhận & Báo cáo', positive: true },
-        ],
-        chartTitle: 'So sánh sai số dự báo (WAPE % — càng thấp càng tốt)',
-        chartSubtitle: 'Đánh giá trên cụm trạm biến áp công cộng 224 Tân Hưng (Tây Ninh)',
-        chartBars: [
-          { label: 'Mô hình KAN cơ sở', value: 100, displayValue: '13.40%', note: 'Baseline Kolmogorov–Arnold' },
-          { label: 'ST-TopoKAN (4 nhánh song song)', value: 75.4, displayValue: '10.10%', highlight: true, note: 'Giảm 24,6% sai số tương đối' },
-        ],
-        pipelineTitle: 'Tiền xử lý 3 giai đoạn + Kiến trúc 4 nhánh song song',
-        pipeline: [
-          {
-            step: '01',
-            title: 'Pipeline Tiền xử lý 3 giai đoạn',
-            detail: 'Làm sạch sâu 103.344 bản ghi SCADA, loại bỏ lỗi cảm biến vật lý hệ thống và xử lý dịch chuyển phân phối.',
-          },
-          {
-            step: '02',
-            title: 'Nhánh Thời gian (GRU) & Đồ thị thưa',
-            detail: 'GRU nắm bắt biến thiên phụ tải theo thời gian; bộ mã hóa đồ thị thưa học được mô hình hóa liên kết không gian giữa các trạm.',
-          },
-          {
-            step: '03',
-            title: 'KAN đa thang & Tự hồi quy',
-            detail: 'KAN đa thang học quan hệ phi tuyến phức tạp kết hợp nhánh tự hồi quy tuyến tính giữ độ ổn định dự báo.',
-          },
-          {
-            step: '04',
-            title: 'Kiểm định vận hành SCADA',
-            detail: 'Đạt WAPE trung bình 10,10%, đảm bảo tốc độ suy luận thời gian thực cho lưới điện thông minh.',
-          },
-        ],
-        insight:
-          'Bài toán chuỗi thời gian công nghiệp thường thất bại do nhiễu cảm biến hơn là thiếu tham số—kết hợp tiền xử lý 3 giai đoạn và mạng lai không gian–thời gian KAN giúp giảm 24,6% sai số WAPE.',
-        stack: ['Python', 'PyTorch', 'KAN', 'GRU', 'Sparse Graph Encoder', 'Pandas', 'NumPy', 'SciPy', 'Scikit-Learn'],
-        links: {
-          paper: 'https://drive.google.com/file/d/1lro1nAFsGgg4q27OhF8m7SblfQ4mwW3b/view?usp=sharing',
-          conference: 'https://ict2026.tgu.edu.vn/',
         },
       },
       {

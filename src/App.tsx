@@ -9,7 +9,7 @@ import type { Lang } from './data/portfolioData';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
-  const [activeProjectId, setActiveProjectId] = useState<string>('vietirr-rag');
+  const [activeProjectId, setActiveProjectId] = useState<string>('st-topokan');
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
